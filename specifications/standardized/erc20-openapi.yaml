@@ -2,46 +2,48 @@ openapi: 3.0.1
 info:
   title: ERC-20 API
   description: ERC-20 token standard RESTful service
-  version: "1.0.0"
+  version: 0.1.0
 servers:
-- url: http://localhost:8080/
+  - url: http://localhost:8080/
 tags:
-- name: controller
-  description: Controller
+  - name: controller
+    description: Controller
 paths:
   /config:
     get:
       tags:
-      - controller
+        - controller
       summary: Application configuration
       operationId: configUsingGET
       responses:
         "200":
           description: OK
           content:
-            application/json:
+            application/json;charset=UTF-8:
               schema:
                 $ref: '#/components/schemas/NodeConfiguration'
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /deploy:
     post:
       tags:
-      - controller
+        - controller
       summary: Deploy new ERC-20 token
       description: Returns hex encoded contract address
       operationId: deployUsingPOST
       parameters:
-      - name: privateFor
-        in: header
-        description: Comma separated list of public keys of enclave nodes that transaction is private for
-        required: false
-        schema:
-          type: string
+        - name: privateFor
+          in: header
+          description: Comma separated list of public keys of enclave nodes that transaction is private for
+          schema:
+            type: string
       requestBody:
         description: contractSpecification
         content:
@@ -58,37 +60,42 @@ paths:
                 type: string
         "201":
           description: Created
+          content: {}
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
+      x-codegen-request-body-name: contractSpecification
   /{contractAddress}/allowance:
     get:
       tags:
-      - controller
+        - controller
       summary: Get quantity of tokens you can transfer on another token holder's behalf
       operationId: allowanceUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
-      - name: ownerAddress
-        in: query
-        description: ownerAddress
-        required: true
-        schema:
-          type: string
-      - name: spenderAddress
-        in: query
-        description: spenderAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
+        - name: ownerAddress
+          in: query
+          description: ownerAddress
+          required: true
+          schema:
+            type: string
+        - name: spenderAddress
+          in: query
+          description: spenderAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -98,30 +105,32 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /{contractAddress}/approve:
     post:
       tags:
-      - controller
+        - controller
       summary: Approve transfers by a specific address up to the provided total quantity
       description: Returns hex encoded transaction hash, and Approval event if called
       operationId: approveUsingPOST
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
-      - name: privateFor
-        in: header
-        description: Comma separated list of public keys of enclave nodes that transaction is private for
-        required: false
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
+        - name: privateFor
+          in: header
+          description: Comma separated list of public keys of enclave nodes that transaction is private for
+          schema:
+            type: string
       requestBody:
         description: approveRequest
         content:
@@ -135,35 +144,39 @@ paths:
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TransactionResponseApprovalEventResponse'
+                $ref: '#/components/schemas/TransactionResponse_ApprovalEventResponse'
         "201":
           description: Created
+          content: {}
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
+      x-codegen-request-body-name: approveRequest
   /{contractAddress}/approveAndCall:
     post:
       tags:
-      - controller
+        - controller
       summary: Approve transfers by a specific contract address up to the provided total quantity, and notify that contract address of the approval
       description: Returns hex encoded transaction hash, and Approval event if called
       operationId: approveAndCallUsingPOST
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
-      - name: privateFor
-        in: header
-        description: Comma separated list of public keys of enclave nodes that transaction is private for
-        required: false
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
+        - name: privateFor
+          in: header
+          description: Comma separated list of public keys of enclave nodes that transaction is private for
+          schema:
+            type: string
       requestBody:
         description: approveAndCallRequest
         content:
@@ -177,34 +190,39 @@ paths:
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TransactionResponseApprovalEventResponse'
+                $ref: '#/components/schemas/TransactionResponse_ApprovalEventResponse'
         "201":
           description: Created
+          content: {}
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
+      x-codegen-request-body-name: approveAndCallRequest
   /{contractAddress}/balanceOf/{ownerAddress}:
     get:
       tags:
-      - controller
+        - controller
       summary: Get token balance for address
       operationId: balanceOfUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
-      - name: ownerAddress
-        in: path
-        description: ownerAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
+        - name: ownerAddress
+          in: path
+          description: ownerAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -214,23 +232,26 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /{contractAddress}/decimals:
     get:
       tags:
-      - controller
+        - controller
       summary: Get decimal precision of tokens
       operationId: decimalsUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -240,23 +261,26 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /{contractAddress}/name:
     get:
       tags:
-      - controller
+        - controller
       summary: Get token name
       operationId: nameUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -266,23 +290,26 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /{contractAddress}/symbol:
     get:
       tags:
-      - controller
+        - controller
       summary: Get token symbol
       operationId: symbolUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -292,23 +319,26 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /{contractAddress}/totalSupply:
     get:
       tags:
-      - controller
+        - controller
       summary: Get total supply of tokens
       operationId: totalSupplyUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -318,30 +348,32 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
   /{contractAddress}/transfer:
     post:
       tags:
-      - controller
+        - controller
       summary: Transfer tokens you own to another address
       description: Returns hex encoded transaction hash, and Transfer event if called
       operationId: transferUsingPOST
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
-      - name: privateFor
-        in: header
-        description: Comma separated list of public keys of enclave nodes that transaction is private for
-        required: false
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
+        - name: privateFor
+          in: header
+          description: Comma separated list of public keys of enclave nodes that transaction is private for
+          schema:
+            type: string
       requestBody:
         description: transferRequest
         content:
@@ -355,35 +387,39 @@ paths:
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TransactionResponseTransferEventResponse'
+                $ref: '#/components/schemas/TransactionResponse_TransferEventResponse'
         "201":
           description: Created
+          content: {}
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
+      x-codegen-request-body-name: transferRequest
   /{contractAddress}/transferFrom:
     post:
       tags:
-      - controller
+        - controller
       summary: Transfer tokens between addresses (must already be approved)
       description: Returns hex encoded transaction hash, and Transfer event if called
       operationId: transferFromUsingPOST
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
-      - name: privateFor
-        in: header
-        description: Comma separated list of public keys of enclave nodes that transaction is private for
-        required: false
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
+        - name: privateFor
+          in: header
+          description: Comma separated list of public keys of enclave nodes that transaction is private for
+          schema:
+            type: string
       requestBody:
         description: transferFromRequest
         content:
@@ -397,28 +433,33 @@ paths:
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TransactionResponseTransferEventResponse'
+                $ref: '#/components/schemas/TransactionResponse_TransferEventResponse'
         "201":
           description: Created
+          content: {}
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
+      x-codegen-request-body-name: transferFromRequest
   /{contractAddress}/version:
     get:
       tags:
-      - controller
+        - controller
       summary: Get contract version
       operationId: versionUsingGET
       parameters:
-      - name: contractAddress
-        in: path
-        description: contractAddress
-        required: true
-        schema:
-          type: string
+        - name: contractAddress
+          in: path
+          description: contractAddress
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -428,10 +469,13 @@ paths:
                 type: string
         "401":
           description: Unauthorized
+          content: {}
         "403":
           description: Forbidden
+          content: {}
         "404":
           description: Not Found
+          content: {}
 components:
   schemas:
     ApprovalEventResponse:
@@ -447,12 +491,12 @@ components:
     ApproveAndCallRequest:
       type: object
       properties:
+        extraData:
+          type: string
         spender:
           type: string
         value:
           type: integer
-        extraData:
-          type: string
     ApproveRequest:
       type: object
       properties:
@@ -465,10 +509,8 @@ components:
       properties:
         decimalUnits:
           type: integer
-          format: int32
         initialAmount:
           type: integer
-          format: int64
         tokenName:
           type: string
         tokenSymbol:
@@ -480,24 +522,20 @@ components:
           type: string
         nodeEndpoint:
           type: string
-    TransactionResponseApprovalEventResponse:
+    TransactionResponse_ApprovalEventResponse:
       type: object
-      description: Transaction response containing approval event details
       properties:
-        transactionHash:
-          type: string
-          description: Hex encoded transaction hash
         event:
           $ref: '#/components/schemas/ApprovalEventResponse'
-    TransactionResponseTransferEventResponse:
-      type: object
-      description: Transaction response containing transfer event details
-      properties:
         transactionHash:
           type: string
-          description: Hex encoded transaction hash
+    TransactionResponse_TransferEventResponse:
+      type: object
+      properties:
         event:
           $ref: '#/components/schemas/TransferEventResponse'
+        transactionHash:
+          type: string
     TransferEventResponse:
       type: object
       properties:

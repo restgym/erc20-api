@@ -1,71 +1,23 @@
-FROM ubuntu:22.04
+# ERC-20 REST Service
+# Base image: Ubuntu 22.04, Java 17 (headless JRE), mitmproxy and the RESTgym infrastructure (see infrastructure/api/Dockerfile)
+FROM restgym/api-base:java17
 
-ENV API=erc20
-ENV TOOL=${TOOL:-manual}
-ENV RUN=${RUN:-1}
+# Ganache (a local Ethereum blockchain), with Node.js 18.20.8 from the repository of NodeSource (which serves all the
+# versions). Ganache pins its own dependencies (npm-shrinkwrap.json)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl gnupg \
+    && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /usr/share/keyrings/nodesource.gpg \
+    && echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_18.x nodistro main" > /etc/apt/sources.list.d/nodesource.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends nodejs=18.20.8-1nodesource1 \
+    && npm install -g ganache@7.9.1 \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
 
-RUN mkdir /api && \
-    mkdir /infrastructure && \
-    mkdir /results && \
-    apt update && \
-    apt -y upgrade && \
-    apt -y install openjdk-17-jdk python3 python3-pip curl && \
-    curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
-    apt -y install nodejs && \
-    apt -y autoremove && \
-    pip3 install mitmproxy requests && \
-    npm install -g ganache@7.9.1
+# The API: its executable, its specifications and scripts
+COPY ./apis/erc20/ /api/
 
-COPY ./apis/erc20/erc20-rest-service-0.1.0.jar /api/app.jar
-COPY ./apis/erc20/classes/ /api/classes/
-COPY ./apis/erc20/init-contract.py /api/init-contract.py
-COPY ./apis/erc20/auth.py /api/auth.py
+# The classes of the API, extracted from its executable to compute the code coverage
+RUN python3 /infrastructure/api/extract-classes.py io.blk.erc20
 
-# Copy OpenAPI specifications for test generation
-COPY ./apis/erc20/specifications/ /api/specifications/
-
-COPY ./infrastructure/ /infrastructure/
-
-EXPOSE 9090 12345 8080 8545
-
-# Create startup script
-RUN echo '#!/bin/bash\n\
-set -e\n\
-mkdir -p /results/$API/$TOOL/$RUN/code-coverage\n\
-\n\
-echo "Starting Ganache..."\n\
-ganache --wallet.deterministic --wallet.totalAccounts 10 --wallet.defaultBalance 100 --chain.networkId 1337 --server.host 0.0.0.0 --server.port 8545 &\n\
-GANACHE_PID=$!\n\
-\n\
-echo "Waiting for Ganache to start..."\n\
-sleep 20\n\
-\n\
-echo "Starting JaCoCo coverage collector..."\n\
-sh /infrastructure/jacoco/collect-coverage-interval.sh &\n\
-JACOCO_PID=$!\n\
-\n\
-echo "Starting ERC20 REST API..."\n\
-java -javaagent:/infrastructure/jacoco/org.jacoco.agent-0.8.7-runtime.jar=includes=*,output=tcpserver,port=12345,address=* -Dfile.encoding=UTF-8 -Dserver.port=8080 -DnodeEndpoint=http://localhost:8545 -DfromAddress=0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1 -jar /api/app.jar > /results/$API/$TOOL/$RUN/logs/erc20-stdout.log 2>&1 &\n\
-API_PID=$!\n\
-\n\
-echo "Waiting for ERC20 API to start and deploying test contract..."\n\
-sleep 15\n\
-python3 /api/init-contract.py\n\
-CONTRACT_RESULT=$?\n\
-\n\
-if [ $CONTRACT_RESULT -eq 0 ]; then\n\
-  echo "Test contract deployed successfully"\n\
-else\n\
-  echo "Warning: Test contract deployment failed, tests may have limited coverage"\n\
-fi\n\
-\n\
-echo "Starting mitmproxy..."\n\
-mkdir -p /results/$API/$TOOL/$RUN/logs\n\
-mitmdump -p 9090 --mode reverse:http://localhost:8080/ -s /infrastructure/mitmproxy/store-interactions.py -s /api/auth.py &\n\
-MITM_PID=$!\n\
-\n\
-echo "All services started. Waiting for API process..."\n\
-wait $API_PID\n\
-' > /start.sh && chmod +x /start.sh
-
-CMD ["/bin/bash", "/start.sh"]
+# Startup script (in /api): starts the API, the collection of code coverage and the proxy (see infrastructure/api/restgym-api.sh)
+ENTRYPOINT ["bash", "/api/entrypoint.sh"]

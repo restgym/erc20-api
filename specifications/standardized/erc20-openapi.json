@@ -3,7 +3,7 @@
   "info": {
     "title": "ERC-20 API",
     "description": "ERC-20 token standard RESTful service",
-    "version": "1.0.0"
+    "version": "0.1.0"
   },
   "servers": [
     {
@@ -28,7 +28,7 @@
           "200": {
             "description": "OK",
             "content": {
-              "application/json": {
+              "application/json;charset=UTF-8": {
                 "schema": {
                   "$ref": "#/components/schemas/NodeConfiguration"
                 }
@@ -36,13 +36,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -60,7 +63,6 @@
             "name": "privateFor",
             "in": "header",
             "description": "Comma separated list of public keys of enclave nodes that transaction is private for",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -89,18 +91,23 @@
             }
           },
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {}
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
-        }
+        },
+        "x-codegen-request-body-name": "contractSpecification"
       }
     },
     "/{contractAddress}/allowance": {
@@ -151,13 +158,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -184,7 +194,6 @@
             "name": "privateFor",
             "in": "header",
             "description": "Comma separated list of public keys of enclave nodes that transaction is private for",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -207,24 +216,29 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionResponseApprovalEventResponse"
+                  "$ref": "#/components/schemas/TransactionResponse_ApprovalEventResponse"
                 }
               }
             }
           },
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {}
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
-        }
+        },
+        "x-codegen-request-body-name": "approveRequest"
       }
     },
     "/{contractAddress}/approveAndCall": {
@@ -249,7 +263,6 @@
             "name": "privateFor",
             "in": "header",
             "description": "Comma separated list of public keys of enclave nodes that transaction is private for",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -272,24 +285,29 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionResponseApprovalEventResponse"
+                  "$ref": "#/components/schemas/TransactionResponse_ApprovalEventResponse"
                 }
               }
             }
           },
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {}
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
-        }
+        },
+        "x-codegen-request-body-name": "approveAndCallRequest"
       }
     },
     "/{contractAddress}/balanceOf/{ownerAddress}": {
@@ -331,13 +349,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -372,13 +393,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -413,13 +437,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -454,13 +481,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -495,13 +525,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -528,7 +561,6 @@
             "name": "privateFor",
             "in": "header",
             "description": "Comma separated list of public keys of enclave nodes that transaction is private for",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -551,24 +583,29 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionResponseTransferEventResponse"
+                  "$ref": "#/components/schemas/TransactionResponse_TransferEventResponse"
                 }
               }
             }
           },
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {}
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
-        }
+        },
+        "x-codegen-request-body-name": "transferRequest"
       }
     },
     "/{contractAddress}/transferFrom": {
@@ -593,7 +630,6 @@
             "name": "privateFor",
             "in": "header",
             "description": "Comma separated list of public keys of enclave nodes that transaction is private for",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -616,24 +652,29 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionResponseTransferEventResponse"
+                  "$ref": "#/components/schemas/TransactionResponse_TransferEventResponse"
                 }
               }
             }
           },
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {}
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
-        }
+        },
+        "x-codegen-request-body-name": "transferFromRequest"
       }
     },
     "/{contractAddress}/version": {
@@ -666,13 +707,16 @@
             }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {}
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {}
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {}
           }
         }
       }
@@ -698,14 +742,14 @@
       "ApproveAndCallRequest": {
         "type": "object",
         "properties": {
+          "extraData": {
+            "type": "string"
+          },
           "spender": {
             "type": "string"
           },
           "value": {
             "type": "integer"
-          },
-          "extraData": {
-            "type": "string"
           }
         }
       },
@@ -724,12 +768,10 @@
         "type": "object",
         "properties": {
           "decimalUnits": {
-            "type": "integer",
-            "format": "int32"
+            "type": "integer"
           },
           "initialAmount": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           },
           "tokenName": {
             "type": "string"
@@ -750,29 +792,25 @@
           }
         }
       },
-      "TransactionResponseApprovalEventResponse": {
+      "TransactionResponse_ApprovalEventResponse": {
         "type": "object",
-        "description": "Transaction response containing approval event details",
         "properties": {
-          "transactionHash": {
-            "type": "string",
-            "description": "Hex encoded transaction hash"
-          },
           "event": {
             "$ref": "#/components/schemas/ApprovalEventResponse"
+          },
+          "transactionHash": {
+            "type": "string"
           }
         }
       },
-      "TransactionResponseTransferEventResponse": {
+      "TransactionResponse_TransferEventResponse": {
         "type": "object",
-        "description": "Transaction response containing transfer event details",
         "properties": {
-          "transactionHash": {
-            "type": "string",
-            "description": "Hex encoded transaction hash"
-          },
           "event": {
             "$ref": "#/components/schemas/TransferEventResponse"
+          },
+          "transactionHash": {
+            "type": "string"
           }
         }
       },

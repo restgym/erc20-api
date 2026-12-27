@@ -1,0 +1,39 @@
+# RESTgym API manifest
+manifest_version: 1
+
+id: erc20
+name: ERC-20 REST Service
+version: "0.1.0"                  # commit b7e1933, compiled with Lombok (see the README)
+description: ERC-20 token standard RESTful service using Spring Boot and web3j.
+domain: blockchain
+# license:                        # not declared in the upstream repository
+repository: https://github.com/web3labs/erc20-rest-service
+technology:
+  language: java
+  framework: Spring Boot          # 2.1.7
+  database: Ganache               # local Ethereum blockchain running in the container
+
+original_specification:           # Swagger 2.0, served by the API at /v2/api-docs (springfox)
+  version: "2.0"
+  format: json
+  origin: generated
+  created_by: springfox 2.7.0
+  file: original/erc20-swagger.json
+  source: "runtime: /v2/api-docs"
+
+authentication: none              # the proxy script (scripts/rewrite-contract-address.py) rewrites contract addresses, it does not authenticate
+
+# The error is the message of the exception
+# Threshold: well above the highest similarity between two different failures, 0.56 (two null values)
+server_errors:
+  similarity_threshold: 0.8
+  preprocessing:
+    # HTML error page of Spring Boot (for the clients that accept HTML): its message, the same of the JSON errors
+    - replace: {pattern: '(?s)^<html><body><h1>Whitelabel Error Page</h1>.*?<div>There was an unexpected error \(type=.*?, status=\d+\)\.</div>(?:<div>(.*?)</div>)?.*$', with: '\1'}
+    - replace: {pattern: '&#39;', with: "'"}
+    - replace: {pattern: '&quot;', with: '"'}
+    - json_fields: {fields: [message]}
+    - replace: {pattern: 'For input string: "[\s\S]*"', with: "For input string:"}     # the invalid value
+    - replace: {pattern: '(Transaction) 0x[0-9a-f]+( has failed .*Gas used:) \d+', with: '\1 <hash>\2 <number>'}
+    - replace: {pattern: '(?s)(Cannot wrap string value) ".*"( as a json-rpc type)', with: '\1 <value>\2'}
+    - replace: {pattern: '(nonce of: )\d+', with: '\1<number>'}
